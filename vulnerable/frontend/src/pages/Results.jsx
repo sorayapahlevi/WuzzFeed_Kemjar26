@@ -45,7 +45,7 @@ function ResultCard({ character }) {
                     {character.photo && !photoFailed ? (
                     <img
                         className="result-photo"
-                        src={`/results/${encodeURIComponent(character.photo)}`}
+                        src={character.photo}
                         alt={character.name}
                         onError={() => setPhotoFailed(true)}
                     />

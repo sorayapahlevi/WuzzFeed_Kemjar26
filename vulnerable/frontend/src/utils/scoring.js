@@ -1,10 +1,6 @@
 export const TIE_BREAK_PRIORITY = ['q3', 'q8', 'q1', 'q2', 'q4', 'q5', 'q6', 'q7', 'q9']
 
-/**
- * Calculate per-character scores from final selected answers and return the
- * winning character ID. Ties are resolved by finding the first tied character
- * matched in TIE_BREAK_PRIORITY order.
- */
+// Tally final answers and resolve ties using TIE_BREAK_PRIORITY.
 export function calculateQuizResult(answers, questions, characters) {
   const scores = Object.fromEntries(characters.map((entry) => [entry.id, 0]))
   const questionById = new Map(questions.map((question) => [question.id, question]))

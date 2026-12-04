@@ -1,16 +1,10 @@
-/**
- * Determine text density tier so short and long answers fit comfortably
- * inside square text choice cards without overflowing.
- */
+// Scale font size by label length so text fits inside the square card.
 function getTextSizeClass(label) {
   if (label.length <= 14) return 'choice-card-text--lg'
   if (label.length <= 27) return 'choice-card-text--md'
   return 'choice-card-text--sm'
 }
 
-/**
- * Reusable quiz answer card supporting text-only and image-based choices.
- */
 export default function ChoiceCard({
   choice,
   type,

@@ -1,8 +1,5 @@
 import ChoiceCard from './ChoiceCard'
 
-/**
- * Reusable quiz question block with a purple title banner and a 3x2 grid of choices.
- */
 export default function QuestionSection({
   question,
   selectedChoiceId,

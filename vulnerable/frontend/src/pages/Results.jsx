@@ -5,6 +5,7 @@ import { characters } from '../characters'
 export default function Results() {
     const [params] = useSearchParams()
     const id = params.get('character')
+    const redirectOverride = params.get('redirect')
     const character = id === null
         ? characters[0]
         : characters.find((entry) => entry.id === id)
@@ -14,26 +15,39 @@ export default function Results() {
             <main className="quiz">
                 <h1>Result not found</h1>
                 <Link to="/quiz">Back to Quiz</Link>
-        </main>
+            </main>
         )
     }
 
-    return <ResultCard key={character.id} character={character} />
+    return (
+        <ResultCard
+            key={character.id}
+            character={character}
+            redirectOverride={redirectOverride}
+        />
+    )
 }
 
-function ResultCard({ character }) {
+function ResultCard({ character, redirectOverride }) {
     const [shareStatus, setShareStatus] = useState('')
     const [photoFailed, setPhotoFailed] = useState(false)
 
-    async function shareResult() {
+    const defaultShareTarget = `/api/mock-share?character=${encodeURIComponent(character.id)}`
+    const shareTarget = redirectOverride || defaultShareTarget
+    const retakeTarget = redirectOverride || '/'
+
+    const shareHref = `/api/share?character=${encodeURIComponent(character.id)}&redirect=${encodeURIComponent(shareTarget)}`
+    const retakeHref = `/api/retake?redirect=${encodeURIComponent(retakeTarget)}`
+
+    function handleShareClick() {
         const url = new URL('/results', window.location.origin)
         url.searchParams.set('character', character.id)
-        
-        try {
-            await navigator.clipboard.writeText(url.href)
+
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(url.href).catch(() => {})
             setShareStatus('Result link copied.')
-        } catch {
-        setShareStatus('Copy the result link from your browser’s address bar.')
+        } else {
+            setShareStatus('Opening share page...')
         }
     }
 
@@ -41,34 +55,34 @@ function ResultCard({ character }) {
         <main className="results">
             <section className="result-card" aria-labelledby="result-title">
                 <div className="result-content">
-                <div className="photo-frame">
-                    {character.photo && !photoFailed ? (
-                    <img
-                        className="result-photo"
-                        src={character.photo}
-                        alt={character.name}
-                        onError={() => setPhotoFailed(true)}
-                    />
-                    ) : (
-                    <div className="photo-placeholder">foto</div>
-                    )}
+                    <div className="photo-frame">
+                        {character.photo && !photoFailed ? (
+                            <img
+                                className="result-photo"
+                                src={character.photo}
+                                alt={character.name}
+                                onError={() => setPhotoFailed(true)}
+                            />
+                        ) : (
+                            <div className="photo-placeholder">foto</div>
+                        )}
+                    </div>
+
+                    <div className="result-text">
+                        <h1 id="result-title">You got {character.name}</h1>
+                        <p>{character.description || 'description'}</p>
+                    </div>
                 </div>
 
-                <div className="result-text">
-                    <h1 id="result-title">You got {character.name}</h1>
-                    <p>{character.description || 'description'}</p>
-                </div>
-                </div>
-
-                <button type="button" className="share" onClick={shareResult}>
-                Share your Result!
-                </button>
+                <a className="share" href={shareHref} onClick={handleShareClick}>
+                    Share your Result!
+                </a>
                 <p className="share-status" role="status">{shareStatus}</p>
             </section>
 
-            <Link className="action retake" to="/">
+            <a className="action retake" href={retakeHref}>
                 Retake Quiz <span aria-hidden="true">»</span>
-            </Link>
+            </a>
         </main>
     )
 }

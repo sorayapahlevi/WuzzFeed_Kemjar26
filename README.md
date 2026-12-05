@@ -1,3 +1,5 @@
+#### Remediated Link: https://wuzzfeedkemjar26-remediated.vercel.app/
+
 # WuzzFeed Quiz: A BuzzFeed Parody
 
 ## Group 26

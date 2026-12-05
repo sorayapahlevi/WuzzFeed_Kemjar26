@@ -56,7 +56,7 @@ Both versions will have the same design and quiz functionality, with differences
 
 ## Project Status
 
-Currently in development.
+Both vulnerabilities have been tested, remediated, and verified. The vulnerable version remains available for local educational testing, while the remediated version is deployed online.
 
 ## Disclaimer
 

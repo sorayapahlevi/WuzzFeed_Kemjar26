@@ -44,8 +44,11 @@ function ResultCard({ character, redirectOverride }) {
         url.searchParams.set('character', character.id)
 
         if (navigator.clipboard?.writeText) {
-            navigator.clipboard.writeText(url.href).catch(() => {})
-            setShareStatus('Result link copied.')
+            setShareStatus('Opening share page...')
+            navigator.clipboard.writeText(url.href).then(
+                () => setShareStatus('Result link copied.'),
+                () => setShareStatus('Opening share page...')
+            )
         } else {
             setShareStatus('Opening share page...')
         }

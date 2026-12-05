@@ -94,7 +94,6 @@ app.get('/api/share', (request, response) => {
     return
   }
 
-  // Destination is fixed server-side from the validated character ID.
   const sharePath = `/api/mock-share?character=${encodeURIComponent(character.id)}`
   response.redirect(302, sharePath)
 })

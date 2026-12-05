@@ -128,12 +128,13 @@ button { cursor: pointer; }
   font-weight: 700;
 }
 
-.result-text { padding-top: clamp(.5rem, 4.4vw, 4rem); }
+.result-text { padding-top: clamp(.5rem, 2.2vw, 2rem); }
 
 .result-text p {
-  margin: .4em 0 0;
-  font-size: clamp(1.15rem, 3.5vw, 3.125rem);
-  overflow-wrap: anywhere;
+  margin: .65em 0 0;
+  font-size: clamp(1rem, 1.8vw, 1.45rem);
+  line-height: 1.5;
+  overflow-wrap: break-word;
   white-space: pre-line;
 }
 

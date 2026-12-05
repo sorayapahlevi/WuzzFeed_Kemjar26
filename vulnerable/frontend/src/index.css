@@ -14,54 +14,61 @@ button { cursor: pointer; }
 
 .brand {
   display: grid;
-  min-height: clamp(5rem, 11vw, 9.875rem);
+  min-height: clamp(3.5rem, 6.5vw, 5.25rem);
   place-items: center;
   border: 1px solid #111;
 }
 
 .brand img {
   display: block;
-  width: min(600px, 75vw);
+  width: min(320px, 60vw);
   height: auto;
 }
 
 .home {
   color: white;
   background: #f8997c;
-  padding: clamp(3rem, 7.75vw, 7rem) 0 clamp(3.5rem, 8.1vw, 7.25rem);
+  padding: clamp(2.25rem, 5.5vw, 4.75rem) 0 clamp(2.5rem, 5.75vw, 5rem);
 }
 
 .home-inner {
-  width: min(88%, 1084px);
+  width: min(88%, 820px);
   margin-inline: auto;
 }
 
-.home h1, .result-text h1 {
+.home h1 {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-size: clamp(1.75rem, 3.8vw, 3.35rem);
   line-height: 1.13;
   overflow-wrap: anywhere;
 }
 
+.result-text h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
 .home form {
-  margin-top: clamp(2rem, 4.3vw, 3.875rem);
+  margin-top: clamp(1.5rem, 3.2vw, 2.75rem);
 }
 
 .home label {
   display: block;
-  font-size: clamp(1.1rem, 2.1vw, 1.875rem);
+  font-size: clamp(1rem, 1.6vw, 1.4rem);
   font-weight: 700;
 }
 
 .home input {
   display: block;
-  width: min(100%, 583px);
-  min-height: clamp(3.25rem, 6.6vw, 5.875rem);
+  width: min(100%, 440px);
+  min-height: clamp(2.75rem, 4.8vw, 4.25rem);
   margin-top: .25rem;
-  padding: .5rem 1rem;
+  padding: .45rem .85rem;
   border: 0;
   background: white;
-  font-size: clamp(1.1rem, 2.1vw, 1.875rem);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
 }
 
 .action, .share {
@@ -81,29 +88,30 @@ button { cursor: pointer; }
 .action:hover { background: #d02115; }
 
 .home-button {
-  width: min(100%, 395px);
-  min-height: 1.7em;
-  margin-top: clamp(1.25rem, 2.5vw, 2.25rem);
+  width: min(100%, 290px);
+  min-height: 1.6em;
+  margin-top: clamp(1rem, 2vw, 1.65rem);
+  font-size: clamp(1.1rem, 2.1vw, 1.85rem);
 }
 
 .results {
-  width: min(92%, 1224px);
-  margin: clamp(1.5rem, 3.5vw, 3.125rem) auto 4rem;
+  width: min(92%, 820px);
+  margin: clamp(1rem, 2.2vw, 1.75rem) auto 2rem;
   text-align: center;
 }
 
 .result-card {
   position: relative;
   background: #ffe04b;
-  padding: clamp(1rem, 4.7vw, 4.25rem)
-    clamp(1rem, 5vw, 4.5rem) clamp(2rem, 3.2vw, 2.875rem);
+  padding: clamp(1rem, 2.8vw, 2rem)
+    clamp(1rem, 3.2vw, 2.25rem) clamp(1.25rem, 2.2vw, 1.75rem);
 }
 
 .result-content {
   display: grid;
-  grid-template-columns: minmax(0, 324px) minmax(0, 1fr);
-  gap: clamp(1rem, 4.3vw, 3.875rem);
-  padding-inline: clamp(0px, 3vw, 43px);
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+  gap: clamp(1rem, 2.5vw, 2rem);
+  padding-inline: clamp(0px, 1.5vw, 16px);
   text-align: left;
 }
 
@@ -128,20 +136,21 @@ button { cursor: pointer; }
   font-weight: 700;
 }
 
-.result-text { padding-top: clamp(.5rem, 2.2vw, 2rem); }
+.result-text { padding-top: clamp(.25rem, 1vw, .75rem); }
 
 .result-text p {
-  margin: .65em 0 0;
-  font-size: clamp(1rem, 1.8vw, 1.45rem);
-  line-height: 1.5;
+  margin: .5em 0 0;
+  font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+  line-height: 1.55;
   overflow-wrap: break-word;
   white-space: pre-line;
 }
 
 .share {
   width: 100%;
-  min-height: 2.05em;
-  margin-top: clamp(2rem, 8.8vw, 7.875rem);
+  min-height: 1.85em;
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
   background: #fff0a3;
   color: inherit;
 }
@@ -158,9 +167,10 @@ button { cursor: pointer; }
 }
 
 .retake {
-  width: min(100%, 549px);
-  min-height: 1.95em;
-  margin-top: clamp(1.5rem, 4.2vw, 3.75rem);
+  width: min(100%, 340px);
+  min-height: 1.85em;
+  margin-top: clamp(1rem, 2.2vw, 1.5rem);
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
 }
 
 .quiz {
@@ -172,14 +182,14 @@ button { cursor: pointer; }
 .quiz li { margin-block: .5rem; }
 
 .quiz-page {
-  width: min(92%, 940px);
-  margin: clamp(2rem, 6vw, 5.5rem) auto clamp(3rem, 7vw, 6rem);
+  width: min(92%, 680px);
+  margin: clamp(1.5rem, 3.5vw, 2.75rem) auto clamp(2rem, 4.5vw, 3.75rem);
 }
 
 .quiz-form {
   display: flex;
   flex-direction: column;
-  gap: clamp(2.5rem, 6.5vw, 6rem);
+  gap: clamp(2rem, 4.5vw, 3.75rem);
 }
 
 .quiz-question-title {
@@ -188,17 +198,17 @@ button { cursor: pointer; }
   color: #ffffff;
   font-family: Poppins, sans-serif;
   font-weight: 700;
-  font-size: clamp(1.35rem, 3.6vw, 3rem);
+  font-size: clamp(1.15rem, 2.6vw, 2.05rem);
   line-height: 1.2;
-  padding: clamp(1rem, 2.6vw, 2.25rem) clamp(1.15rem, 3vw, 2.5rem);
+  padding: clamp(0.75rem, 1.8vw, 1.35rem) clamp(0.95rem, 2.2vw, 1.65rem);
   overflow-wrap: break-word;
 }
 
 .quiz-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2.5vw, 2.35rem) clamp(0.75rem, 4.2vw, 3.85rem);
-  margin-top: clamp(0.75rem, 2.5vw, 2.35rem);
+  gap: clamp(0.65rem, 1.8vw, 1.45rem) clamp(0.65rem, 2.8vw, 2.25rem);
+  margin-top: clamp(0.65rem, 1.8vw, 1.45rem);
 }
 
 .choice-card {
@@ -224,7 +234,7 @@ button { cursor: pointer; }
   color: #ffffff;
   align-items: center;
   justify-content: center;
-  padding: clamp(0.5rem, 1.8vw, 1.35rem);
+  padding: clamp(0.45rem, 1.3vw, 0.95rem);
 }
 
 .choice-card-text {
@@ -233,9 +243,9 @@ button { cursor: pointer; }
   overflow-wrap: break-word;
 }
 
-.choice-card-text--lg { font-size: clamp(1rem, 2.4vw, 2.125rem); }
-.choice-card-text--md { font-size: clamp(0.875rem, 1.9vw, 1.625rem); }
-.choice-card-text--sm { font-size: clamp(0.75rem, 1.45vw, 1.25rem); }
+.choice-card-text--lg { font-size: clamp(0.95rem, 1.9vw, 1.55rem); }
+.choice-card-text--md { font-size: clamp(0.82rem, 1.5vw, 1.25rem); }
+.choice-card-text--sm { font-size: clamp(0.72rem, 1.15vw, 0.98rem); }
 
 .choice-card--image {
   background: #ffffff;
@@ -270,12 +280,12 @@ button { cursor: pointer; }
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: clamp(2.9rem, 5.8vw, 4.75rem);
-  padding: 0.45rem 0.5rem;
+  min-height: clamp(2.4rem, 4.2vw, 3.4rem);
+  padding: 0.35rem 0.4rem;
   font-style: italic;
   font-weight: 700;
   line-height: 1.25;
-  font-size: clamp(0.72rem, 1.3vw, 1.1rem);
+  font-size: clamp(0.68rem, 1.05vw, 0.88rem);
   overflow-wrap: break-word;
 }
 
@@ -292,8 +302,9 @@ button { cursor: pointer; }
 }
 
 .quiz-submit {
-  width: min(100%, 490px);
-  min-height: 1.95em;
+  width: min(100%, 340px);
+  min-height: 1.85em;
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
 }
 
 .quiz-status {

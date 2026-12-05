@@ -3,7 +3,7 @@
   "outputDirectory": "frontend/dist",
   "functions": {
     "api/index.js": {
-      "includeFiles": "{frontend/src/assets/**,node_modules/@fontsource/poppins/files/**}"
+      "includeFiles": "{shared/**,frontend/src/assets/**,node_modules/@fontsource/poppins/files/**}"
     }
   },
   "rewrites": [

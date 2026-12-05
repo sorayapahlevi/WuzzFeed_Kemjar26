@@ -1,19 +1,15 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import express from 'express'
+import { characterData } from '../shared/characters.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
 const port = Number(process.env.PORT) || 3001
 
-const VALID_CHARACTERS = new Map([
-  ['finn', { name: 'Finn', photo: 'finn.jpeg', message: 'Chill energy, low-effort survival instincts, and always down to sleep it off.' }],
-  ['raya', { name: 'Raya', photo: 'raya.jpeg', message: 'Chaotic aux picks, bold footwear, and zero patience for boring situations.' }],
-  ['nirmala', { name: 'Nirmala', photo: 'nirmala.jpeg', message: 'Quietly observant, secretly competitive, and always carrying weirdly specific lore.' }],
-  ['joanna', { name: 'Joanna', photo: 'joanna.jpeg', message: 'Reliable leader energy, good listener, and somehow keeps the whole group together.' }],
-  ['thalita', { name: 'Thalita', photo: 'thalira.jpeg', message: 'Unapologetically dramatic, iconic taste, and definitely running on main-character energy.' }],
-  ['kallita', { name: 'Kallita', photo: 'kallita.jpeg', message: 'Cozy vibes, endless binge-watch queues, and always hopping from one thought to the next.' }],
-])
+const VALID_CHARACTERS = new Map(
+  characterData.map((entry) => [entry.id, entry])
+)
 
 const FRONTEND_FALLBACK_ORIGIN = process.env.FRONTEND_ORIGIN || 'http://localhost:5173'
 const BACKEND_HOSTS = new Set([`127.0.0.1:${port}`, `localhost:${port}`, `[::1]:${port}`])
@@ -160,7 +156,7 @@ app.get('/api/mock-share', (request, response) => {
   const characterInfo = VALID_CHARACTERS.get(character.id)
   const resultUrl = `${frontendOrigin}/results?character=${encodeURIComponent(character.id)}`
   const shareDisplayUrl = `${frontendOrigin || FRONTEND_FALLBACK_ORIGIN}/results?character=${encodeURIComponent(character.id)}`
-  const photoUrl = `/api/lab-assets/media/${encodeURIComponent(characterInfo.photo)}`
+  const photoUrl = `/api/lab-assets/media/${encodeURIComponent(characterInfo.photoFile)}`
 
   response.type('html').send(`<!doctype html>
 <html lang="en">
@@ -193,28 +189,28 @@ app.get('/api/mock-share', (request, response) => {
       :focus-visible { outline: 3px solid #241066; outline-offset: 4px; }
       .brand {
         display: grid;
-        min-height: clamp(5rem, 11vw, 9.875rem);
+        min-height: clamp(3.5rem, 6.5vw, 5.25rem);
         place-items: center;
         border: 1px solid #111;
       }
       .brand img {
         display: block;
-        width: min(600px, 75vw);
+        width: min(320px, 60vw);
         height: auto;
       }
       .share-page {
-        width: min(92%, 1040px);
-        margin: clamp(1.5rem, 3.5vw, 3.125rem) auto 4rem;
+        width: min(92%, 820px);
+        margin: clamp(1rem, 2.2vw, 1.75rem) auto 2rem;
         text-align: center;
       }
       .share-card {
         background: #ffe04b;
-        padding: clamp(1.25rem, 4.5vw, 3.5rem) clamp(1.25rem, 5vw, 4rem);
+        padding: clamp(1rem, 2.8vw, 2rem) clamp(1rem, 3.2vw, 2.25rem);
       }
       .share-content {
         display: grid;
-        grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
-        gap: clamp(1.25rem, 4vw, 3.25rem);
+        grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
+        gap: clamp(1rem, 2.5vw, 2rem);
         text-align: left;
         align-items: center;
       }
@@ -238,38 +234,38 @@ app.get('/api/mock-share', (request, response) => {
       }
       .share-text h1 {
         margin: 0;
-        font-size: clamp(1.9rem, 4.4vw, 3.6rem);
-        line-height: 1.13;
+        font-size: clamp(1.6rem, 3vw, 2.35rem);
+        line-height: 1.15;
       }
       .share-message {
-        margin: 0.75rem 0 0;
-        font-size: clamp(1rem, 1.8vw, 1.35rem);
-        line-height: 1.5;
+        margin: 0.5rem 0 0;
+        font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+        line-height: 1.55;
       }
       .share-box {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.75rem;
-        margin-top: clamp(1.25rem, 3vw, 2rem);
+        gap: 0.65rem;
+        margin-top: clamp(0.9rem, 2vw, 1.25rem);
       }
       .share-input {
-        flex: 1 1 240px;
-        min-height: 3.1rem;
-        padding: 0.5rem 0.9rem;
+        flex: 1 1 220px;
+        min-height: 2.6rem;
+        padding: 0.4rem 0.75rem;
         border: 2px solid #080808;
         background: #fdfdfd;
         font: inherit;
-        font-size: 0.98rem;
+        font-size: 0.92rem;
         color: #080808;
       }
       .copy-btn {
-        min-height: 3.1rem;
-        padding: 0.5rem 1.4rem;
+        min-height: 2.6rem;
+        padding: 0.4rem 1.15rem;
         border: 0;
         background: #fff0a3;
         color: #080808;
         font-weight: 700;
-        font-size: 1.05rem;
+        font-size: 0.98rem;
       }
       .copy-btn:hover { background: #fff6cc; }
       .copy-status {
@@ -283,17 +279,17 @@ app.get('/api/mock-share', (request, response) => {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 1rem;
-        margin-top: clamp(1.5rem, 3.5vw, 2.75rem);
+        gap: 0.85rem;
+        margin-top: clamp(1rem, 2.2vw, 1.5rem);
       }
       .btn-link {
         display: inline-flex;
         justify-content: center;
         align-items: center;
         gap: 0.45em;
-        min-height: 2.3em;
-        padding: 0.35em 1.25em;
-        font-size: clamp(1.05rem, 2.2vw, 1.75rem);
+        min-height: 1.85em;
+        padding: 0.3em 1.1em;
+        font-size: clamp(0.95rem, 1.6vw, 1.2rem);
         font-weight: 700;
         text-decoration: none;
       }
@@ -338,7 +334,7 @@ app.get('/api/mock-share', (request, response) => {
           <div class="share-text">
             <p class="share-eyebrow">WuzzFeed "Yaudah" Personality Quiz</p>
             <h1 id="share-title">I got ${escapeHtml(characterInfo.name)}!</h1>
-            <p class="share-message">${escapeHtml(characterInfo.message)}</p>
+            <p class="share-message">${escapeHtml(characterInfo.description)}</p>
 
             <div class="share-box">
               <input

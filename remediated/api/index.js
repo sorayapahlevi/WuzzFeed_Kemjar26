@@ -1,3 +1,6 @@
-import app from '../backend/index.js'
+const appPromise = import('../backend/index.js').then((mod) => mod.default)
 
-export default app
+module.exports = async function handler(req, res) {
+  const app = await appPromise
+  return app(req, res)
+}

@@ -154,6 +154,7 @@ app.get('/api/mock-share', (request, response) => {
   }
 
   const characterInfo = VALID_CHARACTERS.get(character.id)
+  const playerName = typeof request.query.player === 'string' ? request.query.player.trim().slice(0, 80) : ''
   const resultUrl = `${frontendOrigin}/results?character=${encodeURIComponent(character.id)}`
   const shareDisplayUrl = `${frontendOrigin || FRONTEND_FALLBACK_ORIGIN}/results?character=${encodeURIComponent(character.id)}`
   const photoUrl = `/api/lab-assets/media/${encodeURIComponent(characterInfo.photoFile)}`
@@ -333,6 +334,7 @@ app.get('/api/mock-share', (request, response) => {
 
           <div class="share-text">
             <p class="share-eyebrow">WuzzFeed "Yaudah" Personality Quiz</p>
+            ${playerName ? `<p class="share-player">Shared by ${escapeHtml(playerName)}</p>` : ''}
             <h1 id="share-title">I got ${escapeHtml(characterInfo.name)}!</h1>
             <p class="share-message">${escapeHtml(characterInfo.description)}</p>
 

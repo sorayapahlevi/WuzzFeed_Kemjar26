@@ -2,12 +2,12 @@
   "buildCommand": "npm run build -w frontend",
   "outputDirectory": "frontend/dist",
   "functions": {
-    "api/index.js": {
+    "api/index.cjs": {
       "includeFiles": "{backend/**,shared/**,frontend/src/assets/**,node_modules/@fontsource/poppins/files/**}"
     }
   },
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/api/(.*)", "destination": "/api/index.cjs" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
